@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GXCPARTNERS · 지엑스씨파트너스 | 골프 아카데미 · 장비 · 인테리어 · 용품</title>
+  <meta name="description" content="(주)지엑스씨파트너스는 김포공항점 케이골프아카데미 직영 운영 경험을 바탕으로 케이골프 시뮬레이터 장비 공급, 골프 공간 인테리어 시공, 골프 용품 유통을 연결하는 종합 골프 파트너입니다." />
+  <meta name="keywords" content="GXCPARTNERS, 지엑스씨파트너스, 케이골프아카데미, 김포공항 골프연습장, 골프 시뮬레이터, 케이골프 장비, 골프 인테리어 시공, 골프 용품" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GXCPARTNERS" />
+  <meta property="og:title" content="GXCPARTNERS · 지엑스씨파트너스 | 골프 아카데미 · 장비 · 인테리어 · 용품" />
+  <meta property="og:description" content="김포공항점 케이골프아카데미 직영 | 장비 · 인테리어 · 용품 토탈 골프 파트너" />
+  <meta property="og:url" content="https://gxcp.co.kr/" />
+  <meta property="og:image" content="https://gxcp.co.kr/gimpo-02.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-alt: #F6F7F8;
+      --gxc-green: #1A3D2C;
+      --gxc-deep: #112A1E;
+      --gxc-gold: #D89436;
+      --gxc-gold-soft: rgba(216, 148, 54, 0.12);
+      --text: #151B18;
+      --muted: #5F6863;
+      --border: #E5E7EB;
+      --shadow: 0 10px 26px rgba(17, 42, 30, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: calc(44px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .draft-bar {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .draft-bar strong {
+      color: var(--gxc-green);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      padding: 3px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-en {
+      font-family: "Bodoni Moda", "Hahmlet", serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .brand-ko {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    nav {
+      display: none;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      color: var(--gxc-green);
+    }
+
+    @media (min-width: 820px) {
+      nav {
+        display: flex;
+      }
+    }
+
+    .nav-cta {
+      background: var(--gxc-green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      margin-top: 24px;
+      border-radius: 24px;
+      background: #FFFFFF;
+      padding: 36px 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 28px;
+      align-items: center;
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 820px) {
+      .hero {
+        grid-template-columns: 1.3fr 0.7fr;
+        padding: 52px 48px;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gxc-gold);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: "Hahmlet", serif;
+      font-size: clamp(24px, 3.8vw, 38px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--gxc-green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 10px;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 10px;
+    }
+
+    .logo-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-frame {
+      width: 196px;
+      height: 196px;
+      padding: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(216, 148, 54, 0.35);
+      background: #FFFFFF;
+      box-shadow: 0 10px 28px rgba(17, 42, 30, 0.06);
+      display: grid;
+      place-items: center;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-caption {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .section {
+      margin-top: 44px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gxc-gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: "Hahmlet", serif;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .cat-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      min-width: 0;
+    }
+
+    .cat-tab {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .cat-tab.active {
+      background: var(--gxc-green);
+      color: #FFFFFF;
+      border-color: var(--gxc-green);
+    }
+
+    .grid-4 {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 680px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .cat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .cat-card:hover {
+      border-color: var(--gxc-gold);
+    }
+
+    .cat-num {
+      font-family: "Bodoni Moda", serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gxc-gold);
+      margin-bottom: 6px;
+    }
+
+    .cat-card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .cat-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cat-status {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gxc-green);
+    }
+
+    .detail-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .detail-panel {
+        padding: 32px;
+      }
+    }
+
+    .detail-top {
+      display: grid;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .detail-top.split {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+      }
+    }
+
+    .detail-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gxc-gold-soft);
+      color: #8A5812;
+      margin-bottom: 10px;
+    }
+
+    .detail-panel h3 {
+      font-family: "Hahmlet", serif;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .detail-panel p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .detail-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .detail-list li::before {
+      content: "• ";
+      color: var(--gxc-gold);
+      font-weight: 700;
+    }
+
+    .spec-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 720px) {
+      .spec-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .spec-card {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .spec-card h4 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--gxc-green);
+    }
+
+    .spec-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 720px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-cap {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+    }
+
+    .media-placeholder {
+      border: 1.5px dashed var(--border);
+      background: var(--surface-alt);
+      border-radius: 16px;
+      min-height: 210px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .media-placeholder strong {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 760px) {
+      .contact-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .prompt-box {
+      margin-top: 24px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--gxc-gold);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 680px) {
+      .prompt-box {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .prompt-btn {
+      background: var(--gxc-green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 20, 18, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 900px;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      background: #111;
+      display: block;
+    }
+
+    .lightbox-bar {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .lightbox-close {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 42px auto 0;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="draft-bar">
+    <strong>GXCPARTNERS</strong> · 김포공항점 케이골프아카데미 직영 | 장비 · 인테리어 · 용품 토탈 골프 파트너
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#top">
+        <img src="gxc-logo-gold.png" alt="GXCPARTNERS 로고" />
+        <span class="brand-text">
+          <span class="brand-en">GXCPARTNERS</span>
+          <span class="brand-ko">지엑스씨파트너스</span>
+        </span>
+      </a>
+      <nav>
+        <a href="#divisions">사업영역</a>
+        <a href="#detail" onclick="selectCat(0)">김포공항점</a>
+        <a href="#detail" onclick="selectCat(1)">케이골프 장비</a>
+        <a href="#detail" onclick="selectCat(2)">인테리어 시공</a>
+        <a href="#detail" onclick="selectCat(3)">용품</a>
+      </nav>
+      <a class="nav-cta" href="#contact">사업 · 입점 문의</a>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div>
+        <span class="hero-eyebrow">Total Golf Business Partner</span>
+        <h1>골프 아카데미부터 장비·공간·용품까지,<br />GXCPARTNERS</h1>
+        <p>
+          (주)지엑스씨파트너스는 직영 김포공항점 케이골프아카데미 운영 경험을 바탕으로
+          케이골프 시뮬레이터 장비 공급, 골프 공간 인테리어 시공, 골프 용품 유통을 연결하는 종합 골프 파트너입니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#divisions">4대 사업 분야 보기</a>
+          <a class="btn-outline" href="#contact">상담 및 문의</a>
+        </div>
+      </div>
+
+      <div class="logo-showcase">
+        <div class="logo-frame">
+          <img src="gxc-logo-gold.png" alt="GXCPARTNERS 공식 로고" />
+        </div>
+        <span class="logo-caption">GXC PARTNERS · OFFICIAL EMBLEM</span>
+      </div>
+    </section>
+
+    <section class="section" id="divisions">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Business Divisions</div>
+          <h2 class="section-title">4대 핵심 사업 영역</h2>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <a class="cat-card" href="#detail" onclick="selectCat(0)">
+          <div>
+            <div class="cat-num">01</div>
+            <h3>김포공항점 케이골프아카데미</h3>
+            <p>강서구 하늘길 38 롯데몰 GF층 직영 15타석 아카데미 &amp; 레슨</p>
+          </div>
+          <span class="cat-status">현장 사진 · 보기 →</span>
+        </a>
+
+        <a class="cat-card" href="#detail" onclick="selectCat(1)">
+          <div>
+            <div class="cat-num">02</div>
+            <h3>케이골프 (장비 판매)</h3>
+            <p>KGOLF 초고속 카메라 센서 및 상업·개인용 시뮬레이터 공급</p>
+          </div>
+          <span class="cat-status">제품 사양 · 보기 →</span>
+        </a>
+
+        <a class="cat-card" href="#detail" onclick="selectCat(2)">
+          <div>
+            <div class="cat-num">03</div>
+            <h3>인테리어 시공</h3>
+            <p>실내 연습장·스크린골프·프라이빗 스튜디오 맞춤 설계 및 시공</p>
+          </div>
+          <span class="cat-status">상세 보기 →</span>
+        </a>
+
+        <a class="cat-card" href="#detail" onclick="selectCat(3)">
+          <div>
+            <div class="cat-num">04</div>
+            <h3>골프 용품</h3>
+            <p>현장 검증된 연습·필드용 골프 용품 및 소모품 납품</p>
+          </div>
+          <span class="cat-status">상세 보기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="detail">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Category Details</div>
+          <h2 class="section-title">카테고리별 상세 구성</h2>
+        </div>
+      </div>
+
+      <div class="cat-tabs" role="tablist" aria-label="사업 카테고리 선택">
+        <button class="cat-tab active" type="button" onclick="selectCat(0)">1. 김포공항점 케이골프아카데미</button>
+        <button class="cat-tab" type="button" onclick="selectCat(1)">2. 케이골프 (장비판매)</button>
+        <button class="cat-tab" type="button" onclick="selectCat(2)">3. 인테리어 시공</button>
+        <button class="cat-tab" type="button" onclick="selectCat(3)">4. 용품</button>
+      </div>
+
+      <div class="detail-panel" id="detail-panel"></div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Contact</div>
+          <h2 class="section-title">법인 및 매장 안내</h2>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <div class="info-row">
+            <span class="info-label">법인명</span>
+            <span>GXCPARTNERS (지엑스씨파트너스)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">직영 매장</span>
+            <span>케이골프아카데미 롯데몰 김포공항점</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">위치</span>
+            <span>서울특별시 강서구 하늘길 38, 롯데몰 GF층</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">매장 전화</span>
+            <span>02-6116-5566</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">대표 문의</span>
+            <span>010-3107-0225</span>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <h3 style="margin-bottom:6px;">장비 · 시공 · 레슨 문의</h3>
+            <p style="font-size:14px; color:var(--muted);">
+              매장 이용·레슨 상담부터 케이골프 장비 도입, 연습장 인테리어 시공 견적까지 편하게 연락 주세요.
+            </p>
+          </div>
+          <a class="nav-cta" style="text-align:center; padding:12px;" href="tel:010-3107-0225">전화 상담 연결</a>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div>
+          <strong style="font-size:14px;">장비 도입 · 시공 견적 · 매장 이용 상담</strong>
+          <p style="font-size:13px; color:var(--muted);">케이골프 시뮬레이터 공급, 골프 공간 인테리어 시공, 김포공항점 아카데미 이용 문의를 전화로 바로 안내해 드립니다.</p>
+        </div>
+        <a class="prompt-btn" href="tel:010-3107-0225">전화 상담 문의</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightbox-cap"></span>
+        <button class="lightbox-close" type="button" onclick="closeLightbox()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 GXCPARTNERS · 지엑스씨파트너스</span>
+    <span>서울특별시 강서구 하늘길 38 (김포공항 롯데몰 GF층)</span>
+  </footer>
+
+  <script>
+    const CATEGORIES = [
+      {
+        badge: "01 · 직영 아카데미",
+        title: "김포공항점 케이골프아카데미",
+        desc: "김포공항 롯데몰 GF층에 위치한 15타석 규모의 직영 골프 연습장 및 1:1 레슨 아카데미입니다. 4,000FPS 초고속 카메라 샷 분석과 쾌적한 라운지·프라이빗 룸을 갖추고 있습니다.",
+        points: [
+          "김포공항역 5개 노선 직결 · 롯데몰 무료 주차 지원",
+          "4,000FPS 초고속 카메라 및 미러형 스윙 분석 키오스크 전 타석 구비",
+          "오픈 타석, 프라이빗 레슨룸, 스크린 라운딩룸, 고객 라운지 완비",
+          "운영 시간 06:00 ~ 23:00 (예약 및 문의 02-6116-5566)"
+        ],
+        gallery: [
+          { src: "gimpo-01.jpg", cap: "광폭 연습 타석 (9·10·11번 타석)" },
+          { src: "gimpo-02.jpg", cap: "케이골프아카데미 메인 홀 & 라운지" },
+          { src: "gimpo-03.jpg", cap: "프라이빗 스튜디오 & 스크린 룸" },
+          { src: "gimpo-04.jpg", cap: "미러형 키오스크 & 13·14번 타석" },
+          { src: "gimpo-05.jpg", cap: "스크린 골프 룸 & 바 테이블" },
+          { src: "gimpo-06.jpg", cap: "고객 대기 라운지" },
+          { src: "gimpo-07.jpg", cap: "KGOLF 정밀 스핀 패턴 볼" },
+          { src: "gimpo-08.jpg", cap: "회원 상담 및 레슨 브리핑 공간" },
+          { src: "gimpo-09.jpg", cap: "18홀 스크린 라운드 & 대회 공간" }
+        ]
+      },
+      {
+        badge: "02 · 시뮬레이터 공급",
+        title: "케이골프 (KGOLF 장비 판매)",
+        desc: "직영 아카데미에서 검증한 KGOLF 시뮬레이터를 룸형(BGS-2.6)과 오픈형(KDR-2.6) 풀 패키지로 공급합니다. 상업용 매장, 아파트 커뮤니티, 사내 복지, 프라이빗 스튜디오 등 공간 조건에 맞춰 구성해 드립니다. (가격은 상담 시 별도 안내)",
+        points: [
+          "룸형 풀패키지: BGS-PRO 키오스크 · RTX 5060 PC · 매립 일체형 오토티 · LG 4K 레이저 프로젝터 · 스탠스/페어웨이/벙커/러프 매트 · BGS-2.6",
+          "오픈형 풀패키지: BGS-PRO 키오스크 · RTX 5060 PC · 매립 일체형 오토티 · EPSON FHD 레이저 프로젝터 · 스탠스/페어웨이 매트 · KDR-2.6",
+          "G4 초고속 센서: 천장형 3,800fps 이상 CMOS 센서 · 850nm IR-LED · 마킹볼 정밀 스핀 트래킹 (1080×170×126mm)",
+          "S-Type / BGS-PRO 미러 키오스크: 43인치 4K(1500nit) 미러 글라스, 스윙 자세 확인 및 120FPS 양방향 영상 분석"
+        ],
+        specs: [
+          { title: "1. SENSOR · G4 초고속 센서", text: "천장형 3,800fps 이상 High Speed CMOS 센서(1080×170×126). IR-LED(850nm)와 마킹볼 트래킹으로 구질·스핀을 정밀 구현합니다." },
+          { title: "2. KIOSK · BGS-PRO 미러 키오스크", text: "43인치 4K(1500nit) 미러 글라스(1150×570×400)에 Ryzen 7500F · RTX 5060 · RAM 16GB · NVMe 1TB PC가 일체형으로 내장됩니다." },
+          { title: "3. AUTO TEE-UP · 매립형 오토 티업", text: "7버튼 매립형 키패드, 회전판 70구 이상 저장, 스텝모터 구동 0~65mm(5mm 단위) 자동 높이 조절을 지원합니다." },
+          { title: "4. PROJECTOR · LG 4K / EPSON FHD", text: "룸형 LG-BU50RG(4K UHD · 5,000 ANSI · 20,000시간)와 오픈형 EPSON EB-L260F(FHD · 4,600 ANSI · 30,000시간) 중 선택 구성합니다." }
+        ],
+        gallery: [
+          { src: "equip-demo.webp", cap: "KGOLF 키오스크 연습·클럽 메뉴 연동 데모" },
+          { src: "equip-g4.png", cap: "G4 천장형 초고속 카메라 센서 & 마킹볼 트래킹" },
+          { src: "equip-teeup.png", cap: "BGS 매립형 키오스크 & 오토 티업 시스템" },
+          { src: "equip-lg.png", cap: "LG-BU50RG 4K UHD 레이저 프로젝터 (룸형)" },
+          { src: "equip-epson.png", cap: "EPSON EB-L260F FHD 레이저 프로젝터 (오픈형)" },
+          { src: "kgolf-sim.webp", cap: "KGOLF 상업용 시뮬레이터 설치 예시" }
+        ]
+      },
+      {
+        badge: "03 · 공간 설계 및 시공",
+        title: "골프 공간 인테리어 시공",
+        desc: "실내 골프연습장, 스크린골프장, 프라이빗 레슨 스튜디오까지 동선·방음·조명·타석 안전을 고려한 맞춤형 인테리어 시공을 진행합니다.",
+        points: [
+          "타석 간격·천고·시선 분리를 고려한 실전형 공간 설계",
+          "장비 배선 및 타석 매트·스크린 구조물 일괄 시공",
+          "운영자 동선과 고객 체류 경험을 함께 높이는 마감",
+          "상담 시 공간별 시공 사례와 견적을 함께 안내"
+        ],
+        mediaTitle: "시공 포트폴리오",
+        mediaNote: "공간별 시공 사례와 상세 견적은 전화 상담(010-3107-0225)으로 안내해 드립니다."
+      },
+      {
+        badge: "04 · 골프 용품 유통",
+        title: "골프 용품 & 소모품",
+        desc: "연습장과 필드에서 바로 필요한 골프 용품과 소모품을 엄선해 매장 고객 및 B2B 거래처에 합리적으로 공급합니다.",
+        points: [
+          "골프공, 장갑, 티, 그립, 항공커버 등 실사용 중심 라인업",
+          "연습장 운영에 필요한 타석 소모품·비품 일괄 공급 가능",
+          "매장 방문 고객 대상 즉시 구매 상품 구성",
+          "취급 용품 라인업과 가격은 매장 및 전화 상담으로 안내"
+        ],
+        mediaTitle: "용품 카탈로그",
+        mediaNote: "취급 용품 라인업과 가격은 매장 및 전화 상담(010-3107-0225)으로 안내해 드립니다."
+      }
+    ];
+
+    function openLightbox(src, cap) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-cap").textContent = cap;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox(event) {
+      if (!event || event.target.id === "lightbox" || event.target.classList.contains("lightbox-close")) {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+    }
+
+    function selectCat(index) {
+      const tabs = document.querySelectorAll(".cat-tab");
+      tabs.forEach((tab, idx) => {
+        tab.classList.toggle("active", idx === index);
+      });
+
+      const data = CATEGORIES[index];
+      const panel = document.getElementById("detail-panel");
+      panel.innerHTML = "";
+
+      const top = document.createElement("div");
+      top.className = data.gallery ? "detail-top" : "detail-top split";
+
+      const left = document.createElement("div");
+      const badge = document.createElement("span");
+      badge.className = "detail-badge";
+      badge.textContent = data.badge;
+
+      const h3 = document.createElement("h3");
+      h3.textContent = data.title;
+
+      const p = document.createElement("p");
+      p.textContent = data.desc;
+
+      const ul = document.createElement("ul");
+      ul.className = "detail-list";
+      data.points.forEach((pt) => {
+        const li = document.createElement("li");
+        li.textContent = pt;
+        ul.appendChild(li);
+      });
+
+      left.appendChild(badge);
+      left.appendChild(h3);
+      left.appendChild(p);
+      left.appendChild(ul);
+      top.appendChild(left);
+
+      if (data.gallery) {
+        panel.appendChild(top);
+      }
+
+      if (data.specs) {
+        const specGrid = document.createElement("div");
+        specGrid.className = "spec-grid";
+        data.specs.forEach((sp) => {
+          const sc = document.createElement("div");
+          sc.className = "spec-card";
+          const h4 = document.createElement("h4");
+          h4.textContent = sp.title;
+          const spText = document.createElement("p");
+          spText.textContent = sp.text;
+          sc.appendChild(h4);
+          sc.appendChild(spText);
+          specGrid.appendChild(sc);
+        });
+        panel.appendChild(specGrid);
+      }
+
+      if (data.gallery) {
+        const grid = document.createElement("div");
+        grid.className = "gallery-grid";
+        data.gallery.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "gallery-item";
+          card.onclick = () => openLightbox(item.src, item.cap);
+
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.cap;
+          img.loading = "lazy";
+
+          const cap = document.createElement("div");
+          cap.className = "gallery-cap";
+          cap.textContent = item.cap;
+
+          card.appendChild(img);
+          card.appendChild(cap);
+          grid.appendChild(card);
+        });
+        panel.appendChild(grid);
+      } else {
+        const right = document.createElement("div");
+        right.className = "media-placeholder";
+        const strong = document.createElement("strong");
+        strong.textContent = data.mediaTitle;
+        const note = document.createElement("span");
+        note.textContent = data.mediaNote;
+        right.appendChild(strong);
+        right.appendChild(note);
+        top.appendChild(right);
+        panel.appendChild(top);
+      }
+    }
+
+    selectCat(0);
+  </script>
+</body>
+</html>
