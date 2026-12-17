@@ -121,8 +121,7 @@
 
     nav {
       display: none;
-      flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
     }
 
     nav a {
@@ -140,27 +139,6 @@
     @media (min-width: 820px) {
       nav {
         display: flex;
-      }
-    }
-
-    /* 중간 폭(820~1019px)에서는 메뉴 6개가 한 줄에 들어가도록 간격·글자를 줄임 */
-    @media (min-width: 820px) and (max-width: 1019px) {
-      .nav-wrap {
-        padding: 10px 16px;
-        gap: 10px;
-      }
-
-      nav {
-        gap: 12px;
-      }
-
-      nav a {
-        font-size: 13px;
-      }
-
-      .nav-cta {
-        font-size: 12px;
-        padding: 7px 12px;
       }
     }
 
@@ -290,7 +268,6 @@
 
     .section {
       margin-top: 44px;
-      scroll-margin-top: 78px;
     }
 
     .section-head {
@@ -558,126 +535,6 @@
       font-size: 14px;
     }
 
-    /* 프로 소개 */
-    .pro-panel {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      display: grid;
-      gap: 24px;
-      align-items: start;
-    }
-
-    @media (min-width: 820px) {
-      .pro-panel {
-        grid-template-columns: 0.8fr 1.2fr;
-        gap: 36px;
-        padding: 32px;
-      }
-    }
-
-    .pro-photo {
-      display: block;
-      width: 100%;
-      max-width: 420px;
-      margin: 0 auto;
-      padding: 0;
-      border: 1px solid rgba(216, 148, 54, 0.4);
-      border-radius: 18px;
-      overflow: hidden;
-      background: var(--surface-alt);
-      box-shadow: 0 12px 28px rgba(17, 42, 30, 0.08);
-      cursor: pointer;
-      font-family: inherit;
-      text-align: left;
-    }
-
-    .pro-photo img {
-      width: 100%;
-      height: auto;
-      display: block;
-      aspect-ratio: 1123 / 1587;
-      object-fit: cover;
-    }
-
-    .pro-photo-cap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      background: var(--gxc-deep);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-
-    .pro-photo-cap em {
-      font-style: normal;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--gxc-gold);
-      white-space: nowrap;
-    }
-
-    .pro-body {
-      min-width: 0;
-    }
-
-    .pro-lead {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-
-    .pro-lead strong {
-      color: var(--gxc-green);
-    }
-
-    .pro-groups {
-      display: grid;
-      gap: 22px;
-    }
-
-    .pro-group h3 {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--gxc-deep);
-      margin-bottom: 10px;
-    }
-
-    .pro-group h3::before {
-      content: "";
-      width: 3px;
-      height: 13px;
-      border-radius: 2px;
-      background: var(--gxc-gold);
-    }
-
-    .pro-group .detail-list {
-      gap: 7px;
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .pro-group .detail-list li {
-      padding-left: 2px;
-    }
-
-    .pro-sub {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
     .contact-grid {
       display: grid;
       gap: 16px;
@@ -834,7 +691,6 @@
         <a href="#detail" onclick="selectCat(1)">케이골프 장비</a>
         <a href="#detail" onclick="selectCat(2)">인테리어 시공</a>
         <a href="#detail" onclick="selectCat(3)">용품</a>
-        <a href="#pro-intro">프로 소개</a>
       </nav>
       <a class="nav-cta" href="#contact">사업 · 입점 문의</a>
     </div>
@@ -926,60 +782,6 @@
       </div>
 
       <div class="detail-panel" id="detail-panel"></div>
-    </section>
-
-    <section class="section" id="pro-intro">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Golf Pro</div>
-          <h2 class="section-title">최윤성 프로</h2>
-        </div>
-      </div>
-
-      <div class="pro-panel">
-        <button class="pro-photo" type="button" onclick="openLightbox('pro-choi.jpg', 'Golf Pro 최윤성')" aria-label="최윤성 프로 프로필 사진 크게 보기">
-          <img src="pro-choi.jpg" alt="Golf Pro 최윤성 프로 프로필" loading="lazy" />
-          <span class="pro-photo-cap">
-            <span>Golf Pro 최윤성</span>
-            <em>크게 보기 +</em>
-          </span>
-        </button>
-
-        <div class="pro-body">
-          <p class="pro-lead">
-            김포공항점 케이골프아카데미와 타임빌라스 수원점을 직접 운영하는 골프 프로입니다.
-            그동안의 주요 경력과 자격사항을 정리했습니다.
-          </p>
-
-          <div class="pro-groups">
-            <div class="pro-group">
-              <h3>주요 경력</h3>
-              <ul class="detail-list">
-                <li>(주) 신라호텔 피트니스 클럽</li>
-                <li>한국주니어골프 이사</li>
-                <li>GMA (Golf Master Association)</li>
-                <li>(주) 유지 Golf Conditioning 강사</li>
-                <li>타이틀리스트 교습프로</li>
-                <li>골프존 GDR아카데미 직영점 프로</li>
-                <li>케이골프 아카데미 김포공항점, 타임빌라스 수원점 대표</li>
-              </ul>
-            </div>
-
-            <div class="pro-group">
-              <h3>자격사항</h3>
-              <ul class="detail-list">
-                <li>USGTF 정회원 프로</li>
-                <li>생활스포츠지도자 2급(골프)</li>
-                <li>한국주니어골프 마스터프로</li>
-                <li>TPI 레벨 1 (Titleist Performance Institute)</li>
-                <li>TPI 레벨 2 Fitness</li>
-                <li>GOLF BIOMECHANICS LEVEL - 1</li>
-                <li>GOLF BIOMECHANICS LEVEL - 2</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section class="section" id="contact">
