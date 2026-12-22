@@ -139,6 +139,11 @@
     @media (min-width: 820px) {
       nav {
         display: flex;
+        gap: clamp(10px, 1.5vw, 20px);
+      }
+
+      nav a {
+        font-size: clamp(12.5px, 1vw, 14px);
       }
     }
 
@@ -820,6 +825,84 @@
       margin-bottom: 0;
     }
 
+    /* 상품일정 스펙 카드: 클릭하면 달력·일정표를 여닫는 토글 */
+    .spec-card-toggle {
+      cursor: pointer;
+      border-color: rgba(216, 148, 54, 0.55);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--gxc-gold-soft) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .spec-card-toggle h4 {
+      margin-bottom: 0;
+    }
+
+    .spec-card-toggle:hover {
+      border-color: var(--gxc-gold);
+      box-shadow: 0 0 0 2px rgba(216, 148, 54, 0.22), 0 8px 18px rgba(17, 42, 30, 0.08);
+    }
+
+    .spec-card-toggle:focus-visible {
+      outline: 2px solid var(--gxc-green);
+      outline-offset: 2px;
+      border-color: var(--gxc-gold);
+    }
+
+    .spec-card-toggle[aria-expanded="true"] {
+      border-color: var(--gxc-green);
+      box-shadow: 0 0 0 2px rgba(26, 61, 44, 0.16);
+    }
+
+    .spec-toggle-state {
+      margin-top: 4px;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gxc-green);
+      background: #FFFFFF;
+      border: 1px solid rgba(216, 148, 54, 0.6);
+      border-radius: 999px;
+      padding: 4px 12px;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .spec-card-toggle[aria-expanded="true"] .spec-toggle-state {
+      background: var(--gxc-green);
+      border-color: var(--gxc-green);
+      color: #FFFFFF;
+    }
+
+    /* 상품일정 달력·일정표 접기/펼치기 */
+    .sched-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: -24px;
+      transition: grid-template-rows 0.32s ease, opacity 0.28s ease, margin-top 0.32s ease;
+    }
+
+    .sched-collapse.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0;
+    }
+
+    .sched-collapse-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sched-collapse {
+        transition: none;
+      }
+    }
+
     .gallery-grid {
       display: grid;
       gap: 12px;
@@ -1039,6 +1122,7 @@
         <a href="#detail" onclick="selectCat(1)">케이골프 장비</a>
         <a href="#detail" onclick="selectCat(2)">인테리어 시공</a>
         <a href="#detail" onclick="selectCat(3)">용품</a>
+        <a href="#detail" onclick="selectCat(4)">SD COMPANY</a>
       </nav>
       <a class="nav-cta" href="#contact">사업 · 입점 문의</a>
     </div>
@@ -1304,7 +1388,7 @@
           { title: "스키 투어 · 겨울 시즌", text: "겨울 시즌 북해도 스키 일정과 현지 케어를 함께 제공합니다." },
           { title: "지역 투어 · 삿포로 · 비에이 · 오타루", text: "삿포로, 비에이, 오타루 등 북해도 각 지역을 맞춤 일정으로 둘러봅니다." },
           { title: "송영 서비스 · 밴 또는 승합차", text: "인원과 일정에 맞춘 밴 또는 승합차 송영 서비스를 지원합니다." },
-          { title: "상품일정", text: "홋카이도 겨울 스키 · 온천 6박 7일 일정(2026.12.26 ~ 2027.01.01)을 아래에서 확인하실 수 있습니다." }
+          { title: "상품일정", text: "홋카이도 겨울 스키 · 온천 6박 7일 일정(2026.12.26 ~ 2027.01.01)을 아래에서 확인하실 수 있습니다.", toggleSchedule: true }
         ],
         schedule: {
           title: "상품일정 · 홋카이도 겨울 스키 & 온천 (6박 7일)",
@@ -1644,25 +1728,77 @@
         panel.appendChild(top);
       }
 
+      const scheduleBox = data.schedule ? document.createElement("div") : null;
+      const scheduleToggles = [];
+      if (scheduleBox) {
+        scheduleBox.className = "sched-collapse";
+        scheduleBox.id = "schedule-collapse";
+        scheduleBox.setAttribute("aria-hidden", "true");
+        scheduleBox.inert = true;
+        const scheduleInner = document.createElement("div");
+        scheduleInner.className = "sched-collapse-inner";
+        scheduleInner.appendChild(renderScheduleBlock(data.schedule));
+        scheduleBox.appendChild(scheduleInner);
+      }
+
+      function setScheduleOpen(open) {
+        if (!scheduleBox) return;
+        scheduleBox.classList.toggle("open", open);
+        scheduleBox.toggleAttribute("inert", !open);
+        scheduleBox.setAttribute("aria-hidden", open ? "false" : "true");
+        scheduleToggles.forEach((btn) => {
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          const state = btn.querySelector(".spec-toggle-state");
+          if (state) state.textContent = open ? "닫기 ▴" : "달력 · 일정 보기 ▾";
+        });
+      }
+
       if (data.specs) {
         const specGrid = document.createElement("div");
         specGrid.className = "spec-grid";
         data.specs.forEach((sp) => {
           const sc = document.createElement("div");
-          sc.className = "spec-card";
           const h4 = document.createElement("h4");
           h4.textContent = sp.title;
           const spText = document.createElement("p");
           spText.textContent = sp.text;
-          sc.appendChild(h4);
-          sc.appendChild(spText);
+
+          if (sp.toggleSchedule && scheduleBox) {
+            sc.className = "spec-card spec-card-toggle";
+            sc.setAttribute("role", "button");
+            sc.tabIndex = 0;
+            sc.setAttribute("aria-expanded", "false");
+            sc.setAttribute("aria-controls", scheduleBox.id);
+
+            const state = document.createElement("span");
+            state.className = "spec-toggle-state";
+            state.textContent = "달력 · 일정 보기 ▾";
+
+            const toggle = () => setScheduleOpen(!scheduleBox.classList.contains("open"));
+            sc.addEventListener("click", toggle);
+            sc.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggle();
+              }
+            });
+
+            sc.appendChild(h4);
+            sc.appendChild(spText);
+            sc.appendChild(state);
+            scheduleToggles.push(sc);
+          } else {
+            sc.className = "spec-card";
+            sc.appendChild(h4);
+            sc.appendChild(spText);
+          }
           specGrid.appendChild(sc);
         });
         panel.appendChild(specGrid);
       }
 
-      if (data.schedule) {
-        panel.appendChild(renderScheduleBlock(data.schedule));
+      if (scheduleBox) {
+        panel.appendChild(scheduleBox);
       }
 
       if (data.gallery) {
