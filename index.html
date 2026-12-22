@@ -472,6 +472,323 @@
       color: var(--muted);
     }
 
+    /* 상품일정: 월간 달력 + 일자별 일정표 */
+    .sched-block {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .sched-title {
+      font-family: "Hahmlet", serif;
+      font-size: 18px;
+      color: var(--gxc-green);
+      margin-bottom: 6px;
+    }
+
+    .sched-block .sched-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .sched-body {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 900px) {
+      .sched-body {
+        grid-template-columns: 1.08fr 0.92fr;
+        align-items: start;
+      }
+    }
+
+    .cal-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #FFFFFF;
+      padding: 16px;
+    }
+
+    .cal-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      margin-bottom: 12px;
+    }
+
+    .cal-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .cal-tab.active {
+      background: var(--gxc-green);
+      color: #FFFFFF;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cal-dow {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 2px 0 4px;
+    }
+
+    .cal-dow.sun {
+      color: #C0533A;
+    }
+
+    .cal-dow.sat {
+      color: #2E6C8E;
+    }
+
+    .cal-cell {
+      min-height: 50px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      font-size: 13px;
+      line-height: 1.2;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .cal-cell.off {
+      color: #9AA3A0;
+      font-weight: 500;
+    }
+
+    .cal-cell.in-trip {
+      background: var(--gxc-green);
+      color: #FFFFFF;
+      border-color: var(--gxc-green);
+      cursor: pointer;
+      font-family: inherit;
+      padding: 4px 2px;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cal-cell.in-trip:hover {
+      background: #23513B;
+    }
+
+    .cal-cell.in-trip.selected {
+      background: var(--gxc-deep);
+      border-color: var(--gxc-gold);
+      box-shadow: 0 0 0 2px rgba(216, 148, 54, 0.35);
+    }
+
+    .cal-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: #F3C98B;
+    }
+
+    .cal-cell.in-trip.selected .cal-num {
+      color: #FFD899;
+    }
+
+    .cal-zone {
+      font-size: 10px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 480px) {
+      .cal-cell {
+        min-height: 44px;
+      }
+
+      .cal-num {
+        font-size: 13px;
+      }
+
+      .cal-zone {
+        font-size: 9px;
+      }
+    }
+
+    .cal-detail {
+      border: 1px solid rgba(216, 148, 54, 0.45);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF6EE 100%);
+      padding: 18px 20px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .cal-detail-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+    }
+
+    .cal-detail-day {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #8A5812;
+      background: var(--gxc-gold-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .cal-detail-date {
+      font-family: "Hahmlet", serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gxc-green);
+      line-height: 1.2;
+    }
+
+    .cal-detail-region {
+      font-size: 12px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--gxc-green);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .cal-detail-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .cal-detail-row {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(216, 148, 54, 0.22);
+    }
+
+    .cal-detail-row dt {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8A5812;
+    }
+
+    .cal-detail-row dd {
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .sched-block .cal-detail-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .sched-table-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gxc-green);
+      margin-top: 4px;
+    }
+
+    .sched-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+      background: #FFFFFF;
+    }
+
+    .sched-table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .sched-table th {
+      background: var(--gxc-green);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 12px;
+      text-align: left;
+      padding: 10px 12px;
+      white-space: nowrap;
+    }
+
+    .sched-table td {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .sched-table tbody tr {
+      cursor: pointer;
+    }
+
+    .sched-table tbody tr:hover td {
+      background: var(--gxc-gold-soft);
+    }
+
+    .sched-table tbody tr.active td {
+      background: var(--gxc-gold-soft);
+    }
+
+    .sched-table tbody tr.active td:first-child {
+      box-shadow: inset 3px 0 0 var(--gxc-gold);
+    }
+
+    .sched-table tbody tr:focus-visible {
+      outline: 2px solid var(--gxc-gold);
+      outline-offset: -2px;
+    }
+
+    .sched-table .cell-date {
+      font-weight: 700;
+      color: var(--gxc-green);
+      white-space: nowrap;
+    }
+
+    .sched-table .cell-region {
+      font-weight: 600;
+      color: var(--gxc-green);
+      white-space: nowrap;
+    }
+
+    .sched-block .sched-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
     .spec-grid {
       display: grid;
       gap: 12px;
@@ -801,7 +1118,7 @@
             <h3>SD COMPANY · 북해도 전문 여행사</h3>
             <p>VIP · 골프 · 스키 · 지역투어 · 밴 또는 승합차 송영 서비스</p>
           </div>
-          <span class="cat-status">회사 소개 · 샘플 제안서 보기 →</span>
+          <span class="cat-status">회사 소개 · 상품일정 보기 →</span>
         </a>
       </div>
     </section>
@@ -981,31 +1298,28 @@
           "이동 지원: 인원 · 일정에 맞춘 밴 또는 승합차 송영 서비스 지원",
           "파트너/문의: (株)ソンドンCOMPANY · 대표 최성동 (Choi, Sungdong) · Mobile 010-3383-4144 · E-mail sig1209@gmail.com"
         ],
-        actions: [
-          { href: "sd-company/hokkaido_golf_tour_2027_vip.pdf", label: "샘플 제안서 · 북해도 VIP 골프 투어 (PDF 열기)", primary: true, newTab: true },
-          { href: "sd-company/hokkaido_golf_tour_2027_vip.pdf", label: "PDF 다운로드", download: "SD_COMPANY_북해도_VIP_골프투어_샘플_제안서.pdf" }
-        ],
         specs: [
           { title: "VIP 투어 · 프라이빗 일정 기획", text: "인원과 목적에 맞춰 고급 숙소와 맞춤 동선으로 구성하는 프라이빗 VIP 투어입니다." },
           { title: "골프 투어 · 북해도 주요 골프장", text: "북해도 주요 골프장의 라운드를 일정에 맞게 구성합니다." },
           { title: "스키 투어 · 겨울 시즌", text: "겨울 시즌 북해도 스키 일정과 현지 케어를 함께 제공합니다." },
           { title: "지역 투어 · 삿포로 · 비에이 · 오타루", text: "삿포로, 비에이, 오타루 등 북해도 각 지역을 맞춤 일정으로 둘러봅니다." },
           { title: "송영 서비스 · 밴 또는 승합차", text: "인원과 일정에 맞춘 밴 또는 승합차 송영 서비스를 지원합니다." },
-          { title: "샘플 제안서 안내", text: "아래 PDF와 슬라이드는 SD COMPANY가 구성한 북해도 VIP 골프 투어 대표 예시 자료입니다." }
+          { title: "상품일정", text: "홋카이도 겨울 스키 · 온천 6박 7일 일정(2026.12.26 ~ 2027.01.01)을 아래에서 확인하실 수 있습니다." }
         ],
-        slides: [
-          { src: "sd-company/slide-01.jpg", cap: "샘플 제안서 표지 — 홋카이도 최상급 VIP 골프 투어 3박 4일" },
-          { src: "sd-company/slide-02.jpg", cap: "2027 HOKKAIDO PRIVATE GOLF RETREAT" },
-          { src: "sd-company/slide-03.jpg", cap: "투어 하이라이트" },
-          { src: "sd-company/slide-04.jpg", cap: "여정 안내 — DAY 1~4 일정" },
-          { src: "sd-company/slide-05.jpg", cap: "시그니처 숙박 — 시코츠코 츠루가 베쏘 아오노자" },
-          { src: "sd-company/slide-06.jpg", cap: "명문 골프 3선 — 에니와 CC · 카츠라 GC · 노스컨트리클럽" },
-          { src: "sd-company/slide-07.jpg", cap: "라운드 구성 안내 — 캐디·카트 패키지" },
-          { src: "sd-company/slide-08.jpg", cap: "도심 휴식 & 전용 이동 — 인터콘티넨탈 삿포로" },
-          { src: "sd-company/slide-09.jpg", cap: "포함 및 별도 안내" },
-          { src: "sd-company/slide-10.jpg", cap: "투어 예상 견적 (8명 기준)" },
-          { src: "sd-company/slide-11.jpg", cap: "문의 — (株)ソンドンCOMPANY · 대표 최성동" }
-        ]
+        schedule: {
+          title: "상품일정 · 홋카이도 겨울 스키 & 온천 (6박 7일)",
+          subtitle: "2026.12.26(토) ~ 2027.01.01(금) · 온천 료칸 2박 · 도심 5성급 호텔 4박 · 전용 밴/승합차 송영",
+          days: [
+            { date: "2026-12-26", dayLabel: "DAY 1", label: "12/26 (토)", region: "조잔케이", short: "조잔케이", plan: "입국 → 치토세 중식 → 조잔케이 온천 이동", stay: "샬레 아이비 조잔케이" },
+            { date: "2026-12-27", dayLabel: "DAY 2", label: "12/27 (일)", region: "조잔케이", short: "조잔케이", plan: "삿포로 국제 스키장 / 지역 관광 선택", stay: "샬레 아이비 조잔케이" },
+            { date: "2026-12-28", dayLabel: "DAY 3", label: "12/28 (월)", region: "삿포로", short: "삿포로", plan: "국제 스키장 / 시내 자유 일정 선택", stay: "인터콘티넨탈 삿포로" },
+            { date: "2026-12-29", dayLabel: "DAY 4", label: "12/29 (화)", region: "삿포로 · 비에이", short: "비에이", plan: "테이네 스키 / 비에이 설원 투어(흰수염 폭포 · 크리스마스 트리 나무)", stay: "인터콘티넨탈 삿포로" },
+            { date: "2026-12-30", dayLabel: "DAY 5", label: "12/30 (수)", region: "삿포로", short: "삿포로", plan: "테이네 스키 / 시내 명소(시계탑 · 오도리공원 · TV타워)", stay: "인터콘티넨탈 삿포로" },
+            { date: "2026-12-31", dayLabel: "DAY 6", label: "12/31 (목)", region: "오타루 · 삿포로", short: "오타루", plan: "오타루 수족관 · 시로이 코이비토 파크", stay: "인터콘티넨탈 삿포로" },
+            { date: "2027-01-01", dayLabel: "DAY 7", label: "1/1 (금)", region: "귀국", short: "귀국", plan: "조식 체크아웃 → 공항 이동 → 귀국", stay: "—" }
+          ],
+          note: "※ 일정은 기상·현지 사정에 따라 조정될 수 있습니다. 일정 등록/수정은 상담 문의를 통해 반영됩니다."
+        }
       }
     ];
 
@@ -1021,6 +1335,271 @@
       }
     }
 
+    const SCHEDULE_MONTHS = [
+      { key: "2026-12", label: "2026년 12월", year: 2026, month: 12 },
+      { key: "2027-01", label: "2027년 1월", year: 2027, month: 1 }
+    ];
+    let scheduleMonthKey = "2026-12";
+    let selectedScheduleDate = "2026-12-26";
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function findScheduleDay(schedule, dateKey) {
+      return schedule.days.find((d) => d.date === dateKey);
+    }
+
+    function renderScheduleDetails(box, schedule) {
+      box.innerHTML = "";
+      const day = findScheduleDay(schedule, selectedScheduleDate);
+      if (!day) return;
+
+      const top = document.createElement("div");
+      top.className = "cal-detail-top";
+
+      const dayNo = document.createElement("span");
+      dayNo.className = "cal-detail-day";
+      dayNo.textContent = day.dayLabel;
+
+      const dateEl = document.createElement("strong");
+      dateEl.className = "cal-detail-date";
+      dateEl.textContent = day.label;
+
+      const region = document.createElement("span");
+      region.className = "cal-detail-region";
+      region.textContent = day.region;
+
+      top.appendChild(dayNo);
+      top.appendChild(dateEl);
+      top.appendChild(region);
+      box.appendChild(top);
+
+      const dl = document.createElement("dl");
+      dl.className = "cal-detail-list";
+      [
+        ["주요 일정", day.plan],
+        ["숙박", day.stay]
+      ].forEach((pair) => {
+        const row = document.createElement("div");
+        row.className = "cal-detail-row";
+        const dt = document.createElement("dt");
+        dt.textContent = pair[0];
+        const dd = document.createElement("dd");
+        dd.textContent = pair[1];
+        row.appendChild(dt);
+        row.appendChild(dd);
+        dl.appendChild(row);
+      });
+      box.appendChild(dl);
+
+      const hint = document.createElement("p");
+      hint.className = "cal-detail-hint";
+      hint.textContent = "달력의 날짜를 클릭하거나 아래 일정표의 행을 선택하면 해당 일자 일정이 표시됩니다.";
+      box.appendChild(hint);
+    }
+
+    function renderScheduleBlock(schedule) {
+      const block = document.createElement("div");
+      block.className = "sched-block";
+
+      const head = document.createElement("div");
+      head.className = "sched-head";
+      const title = document.createElement("h4");
+      title.className = "sched-title";
+      title.textContent = schedule.title;
+      const sub = document.createElement("p");
+      sub.className = "sched-sub";
+      sub.textContent = schedule.subtitle;
+      head.appendChild(title);
+      head.appendChild(sub);
+      block.appendChild(head);
+
+      const body = document.createElement("div");
+      body.className = "sched-body";
+
+      const calBox = document.createElement("div");
+      calBox.className = "cal-box";
+
+      const tabs = document.createElement("div");
+      tabs.className = "cal-tabs";
+      tabs.setAttribute("role", "tablist");
+      tabs.setAttribute("aria-label", "상품일정 월 선택");
+
+      const monthButtons = SCHEDULE_MONTHS.map((m) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cal-tab";
+        btn.textContent = m.label;
+        btn.setAttribute("role", "tab");
+        btn.addEventListener("click", () => {
+          scheduleMonthKey = m.key;
+          if (!selectedScheduleDate.startsWith(m.key)) {
+            const firstInMonth = schedule.days.find((d) => d.date.startsWith(m.key));
+            if (firstInMonth) selectedScheduleDate = firstInMonth.date;
+          }
+          refresh();
+        });
+        tabs.appendChild(btn);
+        return { month: m, btn: btn };
+      });
+
+      const grid = document.createElement("div");
+      grid.className = "cal-grid";
+      calBox.appendChild(tabs);
+      calBox.appendChild(grid);
+
+      const detailBox = document.createElement("div");
+      detailBox.className = "cal-detail";
+      detailBox.setAttribute("aria-live", "polite");
+
+      body.appendChild(calBox);
+      body.appendChild(detailBox);
+      block.appendChild(body);
+
+      const tableTitle = document.createElement("h5");
+      tableTitle.className = "sched-table-title";
+      tableTitle.textContent = "일자별 핵심 일정표";
+      block.appendChild(tableTitle);
+
+      const tableWrap = document.createElement("div");
+      tableWrap.className = "sched-table-wrap";
+      const tableEl = document.createElement("table");
+      tableEl.className = "sched-table";
+
+      const thead = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      ["일자", "지역", "주요 일정", "숙박"].forEach((h) => {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = h;
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      tableEl.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      const rowMap = {};
+      schedule.days.forEach((d) => {
+        const tr = document.createElement("tr");
+        tr.tabIndex = 0;
+        tr.setAttribute("aria-label", d.label + " 일정 보기");
+
+        const tdDate = document.createElement("td");
+        tdDate.className = "cell-date";
+        tdDate.textContent = d.label;
+
+        const tdRegion = document.createElement("td");
+        tdRegion.className = "cell-region";
+        tdRegion.textContent = d.region;
+
+        const tdPlan = document.createElement("td");
+        tdPlan.textContent = d.plan;
+
+        const tdStay = document.createElement("td");
+        tdStay.textContent = d.stay;
+
+        tr.appendChild(tdDate);
+        tr.appendChild(tdRegion);
+        tr.appendChild(tdPlan);
+        tr.appendChild(tdStay);
+
+        const pick = () => {
+          selectedScheduleDate = d.date;
+          scheduleMonthKey = d.date.slice(0, 7);
+          refresh();
+        };
+        tr.addEventListener("click", pick);
+        tr.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            pick();
+          }
+        });
+
+        tbody.appendChild(tr);
+        rowMap[d.date] = tr;
+      });
+      tableEl.appendChild(tbody);
+      tableWrap.appendChild(tableEl);
+      block.appendChild(tableWrap);
+
+      const note = document.createElement("p");
+      note.className = "sched-note";
+      note.textContent = schedule.note;
+      block.appendChild(note);
+
+      function drawCalendar() {
+        const m = SCHEDULE_MONTHS.find((x) => x.key === scheduleMonthKey) || SCHEDULE_MONTHS[0];
+        grid.innerHTML = "";
+
+        ["일", "월", "화", "수", "목", "금", "토"].forEach((dow, idx) => {
+          const el = document.createElement("div");
+          el.className = "cal-dow" + (idx === 0 ? " sun" : idx === 6 ? " sat" : "");
+          el.textContent = dow;
+          grid.appendChild(el);
+        });
+
+        const firstDow = new Date(m.year, m.month - 1, 1).getDay();
+        const daysInMonth = new Date(m.year, m.month, 0).getDate();
+
+        for (let i = 0; i < firstDow; i++) {
+          const empty = document.createElement("div");
+          empty.className = "cal-cell empty";
+          empty.setAttribute("aria-hidden", "true");
+          grid.appendChild(empty);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateKey = m.year + "-" + pad2(m.month) + "-" + pad2(d);
+          const dayData = findScheduleDay(schedule, dateKey);
+          const cell = document.createElement(dayData ? "button" : "div");
+          cell.className = "cal-cell";
+
+          if (dayData) {
+            cell.type = "button";
+            cell.classList.add("in-trip");
+            if (dateKey === selectedScheduleDate) cell.classList.add("selected");
+            cell.setAttribute("aria-pressed", dateKey === selectedScheduleDate ? "true" : "false");
+            cell.setAttribute("aria-label", dayData.label + " " + dayData.region + " 일정 보기");
+            cell.addEventListener("click", () => {
+              selectedScheduleDate = dateKey;
+              refresh();
+            });
+
+            const num = document.createElement("span");
+            num.className = "cal-num";
+            num.textContent = String(d);
+            const zone = document.createElement("span");
+            zone.className = "cal-zone";
+            zone.textContent = dayData.short;
+            cell.appendChild(num);
+            cell.appendChild(zone);
+          } else {
+            cell.classList.add("off");
+            cell.textContent = String(d);
+          }
+          grid.appendChild(cell);
+        }
+      }
+
+      function refresh() {
+        monthButtons.forEach((item) => {
+          const active = item.month.key === scheduleMonthKey;
+          item.btn.classList.toggle("active", active);
+          item.btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        drawCalendar();
+        renderScheduleDetails(detailBox, schedule);
+        Object.keys(rowMap).forEach((k) => {
+          rowMap[k].classList.toggle("active", k === selectedScheduleDate);
+        });
+      }
+
+      refresh();
+      return block;
+    }
+
     function selectCat(index) {
       const tabs = document.querySelectorAll(".cat-tab");
       tabs.forEach((tab, idx) => {
@@ -1031,10 +1610,10 @@
       const panel = document.getElementById("detail-panel");
       panel.innerHTML = "";
 
-      const hasMedia = data.gallery || data.slides;
+      const hasMedia = Boolean(data.gallery);
 
       const top = document.createElement("div");
-      top.className = hasMedia ? "detail-top" : "detail-top split";
+      top.className = hasMedia || data.schedule ? "detail-top" : "detail-top split";
 
       const left = document.createElement("div");
       const badge = document.createElement("span");
@@ -1061,28 +1640,8 @@
       left.appendChild(ul);
       top.appendChild(left);
 
-      if (hasMedia) {
+      if (hasMedia || data.schedule) {
         panel.appendChild(top);
-      }
-
-      if (data.actions) {
-        const actions = document.createElement("div");
-        actions.className = "detail-actions";
-        data.actions.forEach((act) => {
-          const a = document.createElement("a");
-          a.className = act.primary ? "btn-primary" : "btn-outline";
-          a.href = act.href;
-          a.textContent = act.label;
-          if (act.newTab) {
-            a.target = "_blank";
-            a.rel = "noopener";
-          }
-          if (act.download) {
-            a.setAttribute("download", act.download);
-          }
-          actions.appendChild(a);
-        });
-        panel.appendChild(actions);
       }
 
       if (data.specs) {
@@ -1100,6 +1659,10 @@
           specGrid.appendChild(sc);
         });
         panel.appendChild(specGrid);
+      }
+
+      if (data.schedule) {
+        panel.appendChild(renderScheduleBlock(data.schedule));
       }
 
       if (data.gallery) {
@@ -1126,44 +1689,7 @@
         panel.appendChild(grid);
       }
 
-      if (data.slides) {
-        const block = document.createElement("div");
-        const sub = document.createElement("h4");
-        sub.className = "detail-sub";
-        sub.textContent = "샘플 제안서 슬라이드 미리보기 · 전체 " + data.slides.length + "페이지";
-        block.appendChild(sub);
-
-        const grid = document.createElement("div");
-        grid.className = "gallery-grid";
-        data.slides.forEach((item) => {
-          const card = document.createElement("div");
-          card.className = "gallery-item slide";
-          card.onclick = () => openLightbox(item.src, item.cap);
-
-          const img = document.createElement("img");
-          img.src = item.src;
-          img.alt = item.cap;
-          img.loading = "lazy";
-
-          const cap = document.createElement("div");
-          cap.className = "gallery-cap";
-          cap.textContent = item.cap;
-
-          card.appendChild(img);
-          card.appendChild(cap);
-          grid.appendChild(card);
-        });
-        block.appendChild(grid);
-
-        const note = document.createElement("div");
-        note.className = "slide-note";
-        note.textContent = "이미지를 클릭하면 크게 볼 수 있습니다. 샘플 제안서 원본 PDF는 위 버튼에서 열거나 내려받을 수 있습니다.";
-        block.appendChild(note);
-
-        panel.appendChild(block);
-      }
-
-      if (!hasMedia) {
+      if (!hasMedia && !data.schedule) {
         const right = document.createElement("div");
         right.className = "media-placeholder";
         const strong = document.createElement("strong");
