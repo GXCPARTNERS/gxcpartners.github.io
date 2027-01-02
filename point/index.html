@@ -134,7 +134,7 @@ input{font-size:16px}
       <p class="hello"><b id="whoName">회원</b>님의 적립 내역</p>
       <div class="duo">
         <div class="card stamp-card">
-          <div class="duo-title">스탬프 <span class="tag">스크린 게임 전용</span></div>
+          <div class="duo-title">스탬프 <span class="tag">스크린 쿠폰 전용</span></div>
           <div class="duo-val" id="stampVal">0<span>개</span></div>
           <div class="stamp-row" id="stampRow" aria-hidden="true"></div>
           <p class="duo-note" id="stampNote"></p>
@@ -147,7 +147,7 @@ input{font-size:16px}
       </div>
       <div class="notice-card">
         <p class="notice-main">포인트는 매장 내에서만 사용 가능하며, 현금으로 환급·현금화되지 않습니다.</p>
-        <p class="notice-sub">스탬프는 스크린 게임에만 사용할 수 있어요. 스탬프 5개를 모으면 스크린 게임 1회를 이용할 수 있습니다.</p>
+        <p class="notice-sub">스탬프 5개 = 스크린 쿠폰 1장. 스탬프는 스크린 게임에만 사용할 수 있어요.</p>
       </div>
       <p class="basis" id="basis"></p>
       <button class="link-btn" id="againBtn" type="button">다른 정보로 다시 조회</button>
@@ -220,9 +220,9 @@ function showResult(name, m, data){
   var games = Math.floor(stamps / ex);
   var note;
   if (games > 0) {
-    note = '스크린 게임 ' + games + '회 이용 가능 · 1회 스탬프 ' + ex + '개 차감, 남는 스탬프 ' + (stamps % ex) + '개';
+    note = '사용 가능한 스크린 쿠폰 ' + games + '장 · 1장당 스탬프 ' + ex + '개 차감, 남는 스탬프 ' + (stamps % ex) + '개';
   } else {
-    note = '스탬프 ' + (ex - stamps) + '개 더 모으면 스크린 게임 1회 이용 가능 (1회 스탬프 ' + ex + '개)';
+    note = '스탬프 ' + (ex - stamps) + '개 더 모으면 스크린 쿠폰 1장 (1장당 스탬프 ' + ex + '개)';
   }
   $id('stampNote').textContent = note;
 
