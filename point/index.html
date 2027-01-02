@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D1B34">
+<title>케이골프 포인트 · 스탬프 확인</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-width:0;overflow-x:hidden;
+  background:#0D1B34;
+  background-image:
+    radial-gradient(760px 430px at 88% -8%, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 62%),
+    radial-gradient(700px 430px at -12% 6%, rgba(52,96,170,.36) 0%, rgba(52,96,170,0) 60%),
+    linear-gradient(180deg,#0D1B34 0%,#0A1630 56%,#081226 100%);
+  background-attachment:fixed;
+  color:#0D1B34;
+  font-family:'Pretendard Variable','Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+button,input{font-family:inherit}
+button{border:0;background:none;color:inherit;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid #C9A44C;outline-offset:2px}
+input{font-size:16px}
+
+.app{max-width:820px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom));min-width:0}
+@media (max-width:420px){.app{padding-left:12px;padding-right:12px}}
+
+.top{padding:24px 2px 16px}
+.brand h1{margin:0;font-size:clamp(21px,5.6vw,26px);font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.2}
+.brand-sub{margin:6px 0 0;font-size:13px;font-weight:600;color:#E8CD7A;letter-spacing:.01em}
+
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(4,10,24,.28);min-width:0}
+.card-title{margin:0;font-size:17px;font-weight:800;color:#0D1B34;letter-spacing:-.01em}
+.lead{margin:7px 0 16px;font-size:13.5px;font-weight:600;color:#5A6A8A;line-height:1.55}
+.lead b{color:#0D1B34;font-weight:800}
+
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13.5px;font-weight:800;color:#3E4E70;margin-bottom:6px}
+.field input{width:100%;height:52px;border-radius:14px;border:1.5px solid #D5DCE8;background:#FAFBFD;padding:0 14px;font-size:17px;font-weight:700;color:#0D1B34}
+.field input:focus{outline:none;border-color:#B08A1E;background:#fff;box-shadow:0 0 0 3px rgba(212,175,55,.22)}
+.field input::placeholder{color:#96A2B8;font-weight:600}
+
+.msg{margin:0 0 10px;font-size:13.5px;font-weight:700;color:#B3261E;line-height:1.45}
+.msg:empty{display:none}
+
+.btn-primary{width:100%;min-height:54px;border-radius:16px;font-size:17px;font-weight:800;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#EBD28A 0%,#D4AF37 100%);color:#0D1B34;box-shadow:0 6px 16px rgba(212,175,55,.35);
+  transition:transform .1s ease-out,opacity .12s}
+.btn-primary:active{transform:scale(.98)}
+.btn-primary:disabled{opacity:.6;cursor:default}
+
+/* ── 결과 ── */
+.hello{margin:6px 2px 12px;font-size:15px;font-weight:700;color:rgba(255,255,255,.78)}
+.hello b{color:#fff;font-weight:800;font-size:19px;letter-spacing:-.01em;margin-right:2px}
+
+.duo{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:700px){.duo{grid-template-columns:1fr 1fr}}
+.duo-title{font-size:15px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.duo-val{margin-top:6px;font-size:clamp(30px,9vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.08;font-variant-numeric:tabular-nums}
+.duo-val span{font-size:.5em;font-weight:800;margin-left:3px}
+.duo-note{margin:10px 0 0;font-size:13px;font-weight:600;line-height:1.5}
+
+.stamp-card{border:1.5px solid #EAD9A0;color:#0D1B34}
+.stamp-card .tag{color:#8A6D12;background:#FBF1D2}
+.stamp-card .duo-val{color:#0D1B34}
+.stamp-card .duo-val span{color:#5A6A8A}
+.stamp-card .duo-note{color:#3E4E70}
+.stamp-row{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.stamp{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.stamp.off{background:#F6F8FC;border:1.5px dashed #C3CCDB;color:#93A0B8;font-size:13px}
+.stamp.on{background:radial-gradient(circle at 34% 28%,#F6E7B2 0%,#D9B64A 55%,#B08A1E 100%);color:#14213D;box-shadow:0 3px 8px rgba(176,138,30,.3),inset 0 0 0 2px rgba(255,255,255,.35)}
+
+.point-card{background:linear-gradient(150deg,#173260 0%,#0D1B34 78%);border:1px solid rgba(232,205,122,.45);color:#fff}
+.point-card .tag{color:#0D1B34;background:#E8CD7A}
+.point-card .duo-val{color:#E8CD7A}
+.point-card .duo-val span{color:#E8CD7A}
+.point-card .duo-note{color:rgba(255,255,255,.72)}
+
+.notice-card{margin-top:12px;padding:14px 16px;border-radius:16px;background:rgba(232,205,122,.14);border:1px solid rgba(232,205,122,.5)}
+.notice-main{margin:0;font-size:14.5px;font-weight:800;color:#FFF6DA;line-height:1.5}
+.notice-sub{margin:5px 0 0;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.5}
+
+.basis{margin:12px 2px 0;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.62);line-height:1.55}
+.link-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 4px;font-size:13.5px;font-weight:700;color:rgba(255,255,255,.72);text-decoration:underline;text-underline-offset:3px}
+
+.foot{margin-top:26px;padding:0 2px;text-align:center}
+.foot p{margin:0 0 4px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.55);line-height:1.55}
+.foot p:last-child{color:rgba(232,205,122,.8);font-weight:700}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>케이골프 포인트 · 스탬프</h1>
+      <p class="brand-sub">케이골프아카데미 롯데몰 김포공항점</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="lookupCard" aria-labelledby="lookupTitle">
+      <h2 class="card-title" id="lookupTitle">내 포인트 · 스탬프 확인</h2>
+      <p class="lead">매장에서 등록한 <b>이름</b>과 <b>휴대폰 뒷 4자리</b>를 입력하면 지금 보유한 스탬프와 포인트를 볼 수 있어요.</p>
+      <form id="lookupForm" novalidate>
+        <div class="field">
+          <label for="inName">이름</label>
+          <input id="inName" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 홍길동">
+        </div>
+        <div class="field">
+          <label for="inPhone">휴대폰 뒷 4자리</label>
+          <input id="inPhone" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="예: 1234">
+        </div>
+        <p class="msg" id="msg" role="alert"></p>
+        <button class="btn-primary" id="lookupBtn" type="submit">내 포인트 확인</button>
+      </form>
+    </section>
+
+    <section id="result" hidden aria-live="polite">
+      <p class="hello"><b id="whoName">회원</b>님의 적립 내역</p>
+      <div class="duo">
+        <div class="card stamp-card">
+          <div class="duo-title">스탬프 <span class="tag">스크린 게임 전용</span></div>
+          <div class="duo-val" id="stampVal">0<span>개</span></div>
+          <div class="stamp-row" id="stampRow" aria-hidden="true"></div>
+          <p class="duo-note" id="stampNote"></p>
+        </div>
+        <div class="card point-card">
+          <div class="duo-title">포인트 <span class="tag">매장 사용 · 1P = 1원</span></div>
+          <div class="duo-val" id="pointVal">0<span>P</span></div>
+          <p class="duo-note">매장에서 현금처럼 사용할 수 있어요. 포인트로는 스크린 게임을 할 수 없어요.</p>
+        </div>
+      </div>
+      <div class="notice-card">
+        <p class="notice-main">포인트는 매장 내에서만 사용 가능하며, 현금으로 환급·현금화되지 않습니다.</p>
+        <p class="notice-sub">스탬프는 스크린 게임에만 사용할 수 있어요. 스탬프 5개를 모으면 스크린 게임 1회를 이용할 수 있습니다.</p>
+      </div>
+      <p class="basis" id="basis"></p>
+      <button class="link-btn" id="againBtn" type="button">다른 정보로 다시 조회</button>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>케이골프아카데미 롯데몰 김포공항점 · 문의 02-6116-5566</p>
+    <p>포인트는 매장 내에서만 사용 가능하며, 현금으로 환급·현금화되지 않습니다.</p>
+  </footer>
+</div>
+
+<script>
+'use strict';
+
+var dataCache = null;
+var LAST_KEY = 'kgolf_point_last';
+
+function $id(x){ return document.getElementById(x); }
+
+function normName(s){
+  var t = String(s == null ? '' : s);
+  try { t = t.normalize('NFC'); } catch(e){}
+  return t.replace(/\s+/g, '').toLowerCase();
+}
+function normPhone(s){ return String(s == null ? '' : s).replace(/\D/g, ''); }
+
+function sha256Hex(str){
+  var enc = new TextEncoder().encode(str);
+  return window.crypto.subtle.digest('SHA-256', enc).then(function(buf){
+    var bytes = new Uint8Array(buf), out = '';
+    for (var i = 0; i < bytes.length; i++) out += ('0' + bytes[i].toString(16)).slice(-2);
+    return out;
+  });
+}
+
+function loadData(){
+  return fetch('data.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }).then(function(j){ dataCache = j; return j; });
+}
+
+function setMsg(t){ $id('msg').textContent = t || ''; }
+
+function fmtPublished(iso){
+  if (!iso) return '-';
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  try {
+    return d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  } catch(e){ return d.toLocaleString(); }
+}
+
+function showResult(name, m, data){
+  var ex = (data.rule && Number(data.rule.exchange)) || 5;
+  if (!(ex > 0)) ex = 5;
+  var stamps = Math.max(0, Math.floor(Number(m.s) || 0));
+  var points = Math.max(0, Math.floor(Number(m.p) || 0));
+
+  $id('whoName').textContent = name;
+  $id('stampVal').innerHTML = stamps + '<span>개</span>';
+  $id('pointVal').innerHTML = points.toLocaleString('ko-KR') + '<span>P</span>';
+
+  var filled = Math.min(stamps, ex);
+  var row = '';
+  for (var i = 0; i < ex; i++) row += '<span class="stamp ' + (i < filled ? 'on' : 'off') + '">' + (i < filled ? '✓' : (i + 1)) + '</span>';
+  $id('stampRow').innerHTML = row;
+
+  var games = Math.floor(stamps / ex);
+  var note;
+  if (games > 0) {
+    note = '스크린 게임 ' + games + '회 이용 가능 · 1회 스탬프 ' + ex + '개 차감, 남는 스탬프 ' + (stamps % ex) + '개';
+  } else {
+    note = '스탬프 ' + (ex - stamps) + '개 더 모으면 스크린 게임 1회 이용 가능 (1회 스탬프 ' + ex + '개)';
+  }
+  $id('stampNote').textContent = note;
+
+  $id('basis').textContent = '조회 기준: ' + fmtPublished(data.publishedAt) + ' 스냅샷 · 방문·리뷰 적립 직후에는 반영까지 잠시 시간이 걸릴 수 있어요. 정확한 내역은 매장에서 확인해 주세요.';
+
+  $id('lookupCard').hidden = true;
+  $id('result').hidden = false;
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){ window.scrollTo(0, 0); }
+}
+
+function doLookup(e){
+  if (e && e.preventDefault) e.preventDefault();
+  var name = $id('inName').value.trim();
+  var phone = normPhone($id('inPhone').value);
+  if (!name) { setMsg('이름을 입력해 주세요.'); $id('inName').focus(); return; }
+  if (phone.length !== 4) { setMsg('휴대폰 뒷 4자리를 숫자 4자리로 입력해 주세요.'); $id('inPhone').focus(); return; }
+  if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) {
+    setMsg('이 브라우저에서는 조회할 수 없어요. 폰의 최신 브라우저(크롬·사파리)로 다시 열어 주세요.');
+    return;
+  }
+  setMsg('');
+  $id('lookupBtn').disabled = true;
+  loadData().then(function(data){
+    var salt = data.salt || '';
+    return sha256Hex(normName(name) + '|' + phone + '|' + salt).then(function(h){ return { data: data, h: h }; });
+  }).then(function(res){
+    $id('lookupBtn').disabled = false;
+    var found = null;
+    (res.data.members || []).forEach(function(m){ if (m && m.h === res.h) found = m; });
+    if (!found) {
+      setMsg('일치하는 회원 정보를 찾지 못했어요. 매장에 등록한 이름과 휴대폰 뒷 4자리를 다시 확인해 주세요.');
+      return;
+    }
+    try { localStorage.setItem(LAST_KEY, JSON.stringify({ name: name, phone: phone })); } catch(err){}
+    showResult(name, found, res.data);
+  }).catch(function(){
+    $id('lookupBtn').disabled = false;
+    setMsg('조회 정보를 불러오지 못했어요. 인터넷 연결을 확인하고 잠시 후 다시 시도해 주세요.');
+  });
+}
+
+function init(){
+  $id('lookupForm').addEventListener('submit', doLookup);
+  var ph = $id('inPhone');
+  ph.addEventListener('input', function(){ ph.value = ph.value.replace(/\D/g, '').slice(0, 4); });
+  $id('againBtn').addEventListener('click', function(){
+    $id('result').hidden = true;
+    $id('lookupCard').hidden = false;
+    setMsg('');
+    $id('inName').focus();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){}
+  });
+  try {
+    var last = JSON.parse(localStorage.getItem(LAST_KEY) || 'null');
+    if (last && last.name) $id('inName').value = last.name;
+    if (last && last.phone) ph.value = last.phone;
+  } catch(e){}
+}
+
+init();
+</script>
+</body>
+</html>
