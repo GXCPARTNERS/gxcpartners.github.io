@@ -65,7 +65,7 @@ input{font-size:16px}
 .hello{margin:6px 2px 12px;font-size:15px;font-weight:700;color:rgba(255,255,255,.78)}
 .hello b{color:#fff;font-weight:800;font-size:19px;letter-spacing:-.01em;margin-right:2px}
 
-.duo{display:grid;grid-template-columns:1fr;gap:12px}
+.duo{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 @media (min-width:700px){.duo{grid-template-columns:1fr 1fr}}
 .duo-title{font-size:15px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap}
@@ -74,6 +74,11 @@ input{font-size:16px}
 .duo-note{margin:10px 0 0;font-size:13px;font-weight:600;line-height:1.5}
 
 .stamp-card{border:1.5px solid #EAD9A0;color:#0D1B34}
+.coupon-card{border:1.5px solid #C9A44C;background:linear-gradient(150deg,#F8EBC0 0%,#E9CF7E 52%,#D4AF37 100%);color:#0D1B34;box-shadow:0 12px 28px rgba(4,10,24,.3)}
+.coupon-card .tag{color:#F6DF9B;background:#12264A}
+.coupon-card .duo-val{color:#0D1B34}
+.coupon-card .duo-val span{color:#5A4608}
+.coupon-card .duo-note{color:#4A3A0C}
 .stamp-card .tag{color:#8A6D12;background:#FBF1D2}
 .stamp-card .duo-val{color:#0D1B34}
 .stamp-card .duo-val span{color:#5A6A8A}
@@ -115,7 +120,7 @@ input{font-size:16px}
   <main>
     <section class="card" id="lookupCard" aria-labelledby="lookupTitle">
       <h2 class="card-title" id="lookupTitle">내 포인트 · 스탬프 확인</h2>
-      <p class="lead">매장에서 등록한 <b>이름</b>과 <b>휴대폰 뒷 4자리</b>를 입력하면 지금 보유한 스탬프와 포인트를 볼 수 있어요.</p>
+      <p class="lead">매장에서 등록한 <b>이름</b>과 <b>휴대폰 뒷 4자리</b>를 입력하면 지금 보유한 스크린 쿠폰·스탬프·포인트를 볼 수 있어요.</p>
       <form id="lookupForm" novalidate>
         <div class="field">
           <label for="inName">이름</label>
@@ -132,22 +137,27 @@ input{font-size:16px}
 
     <section id="result" hidden aria-live="polite">
       <p class="hello"><b id="whoName">회원</b>님의 적립 내역</p>
+      <div class="card coupon-card">
+        <div class="duo-title">보유 스크린 쿠폰 <span class="tag">매장에서 1장씩 차감</span></div>
+        <div class="duo-val" id="couponVal">0<span>장</span></div>
+        <p class="duo-note" id="couponNote">매장에서 쿠폰 사용 시 1장씩 차감돼요. 스탬프·포인트와는 별도로 보관돼요.</p>
+      </div>
       <div class="duo">
         <div class="card stamp-card">
-          <div class="duo-title">스탬프 <span class="tag">스크린 쿠폰 전용</span></div>
-          <div class="duo-val" id="stampVal">0<span>개</span></div>
+          <div class="duo-title">스탬프 <span class="tag">모으면 쿠폰 자동 발행</span></div>
+          <div class="duo-val" id="stampVal">0<span>/ 5</span></div>
           <div class="stamp-row" id="stampRow" aria-hidden="true"></div>
           <p class="duo-note" id="stampNote"></p>
         </div>
         <div class="card point-card">
           <div class="duo-title">포인트 <span class="tag">매장 사용 · 1P = 1원</span></div>
           <div class="duo-val" id="pointVal">0<span>P</span></div>
-          <p class="duo-note">매장에서 현금처럼 사용할 수 있어요. 포인트로는 스크린 게임을 할 수 없어요.</p>
+          <p class="duo-note">1P = 1원 · 매장 사용 전용 · 현금으로 환급·현금화되지 않습니다. 포인트로는 스크린 게임을 할 수 없어요.</p>
         </div>
       </div>
       <div class="notice-card">
         <p class="notice-main">포인트는 매장 내에서만 사용 가능하며, 현금으로 환급·현금화되지 않습니다.</p>
-        <p class="notice-sub">스탬프 5개 = 스크린 쿠폰 1장. 스탬프는 스크린 게임에만 사용할 수 있어요.</p>
+        <p class="notice-sub">스탬프 5개가 모이면 스크린 쿠폰 1장이 자동 발행되고, 스탬프는 0부터 다시 쌓여요.</p>
       </div>
       <p class="basis" id="basis"></p>
       <button class="link-btn" id="againBtn" type="button">다른 정보로 다시 조회</button>
@@ -207,24 +217,24 @@ function showResult(name, m, data){
   if (!(ex > 0)) ex = 5;
   var stamps = Math.max(0, Math.floor(Number(m.s) || 0));
   var points = Math.max(0, Math.floor(Number(m.p) || 0));
+  var coupons = Math.max(0, Math.floor(Number(m.c) || 0));
+  // 예전 스냅샷(c 필드 없음) 호환: 스탬프가 ex 이상이면 쿠폰으로 자동 전환해서 보여줌
+  if (m.c == null && stamps >= ex) { coupons += Math.floor(stamps / ex); stamps = stamps % ex; }
 
   $id('whoName').textContent = name;
-  $id('stampVal').innerHTML = stamps + '<span>개</span>';
+  $id('couponVal').innerHTML = coupons + '<span>장</span>';
+  $id('stampVal').innerHTML = stamps + '<span>/ ' + ex + '</span>';
   $id('pointVal').innerHTML = points.toLocaleString('ko-KR') + '<span>P</span>';
 
-  var filled = Math.min(stamps, ex);
   var row = '';
-  for (var i = 0; i < ex; i++) row += '<span class="stamp ' + (i < filled ? 'on' : 'off') + '">' + (i < filled ? '✓' : (i + 1)) + '</span>';
+  for (var i = 0; i < ex; i++) row += '<span class="stamp ' + (i < stamps ? 'on' : 'off') + '">' + (i < stamps ? '✓' : (i + 1)) + '</span>';
   $id('stampRow').innerHTML = row;
 
-  var games = Math.floor(stamps / ex);
-  var note;
-  if (games > 0) {
-    note = '사용 가능한 스크린 쿠폰 ' + games + '장 · 1장당 스탬프 ' + ex + '개 차감, 남는 스탬프 ' + (stamps % ex) + '개';
-  } else {
-    note = '스탬프 ' + (ex - stamps) + '개 더 모으면 스크린 쿠폰 1장 (1장당 스탬프 ' + ex + '개)';
-  }
-  $id('stampNote').textContent = note;
+  var need = ex - stamps;
+  $id('stampNote').textContent = '스탬프 ' + need + '개 더 모으면 스크린 쿠폰 1장 자동 발행 (현재 ' + stamps + ' / ' + ex + ')';
+  $id('couponNote').textContent = coupons > 0
+    ? '지금 사용할 수 있는 스크린 쿠폰 ' + coupons + '장 · 매장에서 쿠폰 사용 시 1장씩 차감돼요.'
+    : '아직 보유한 스크린 쿠폰이 없어요. 스탬프 ' + need + '개를 더 모으면 1장이 자동 발행돼요.';
 
   $id('basis').textContent = '조회 기준: ' + fmtPublished(data.publishedAt) + ' 스냅샷 · 방문·리뷰 적립 직후에는 반영까지 잠시 시간이 걸릴 수 있어요. 정확한 내역은 매장에서 확인해 주세요.';
 
